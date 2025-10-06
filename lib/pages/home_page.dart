@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:anker_organiser/components/my_drawer.dart';
+
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -6,9 +8,11 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Text("Home Page"),
+      appBar: AppBar(
+        title: Text("Himmel Herr Gott Sacrament"),
+        backgroundColor: Theme.of(context).colorScheme.secondary,
       ),
+      drawer: MyDrawer(),
     );
   }
 }
