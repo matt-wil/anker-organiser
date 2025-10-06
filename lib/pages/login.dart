@@ -1,20 +1,46 @@
+import 'package:anker_organiser/auth/auth_service.dart';
 import 'package:anker_organiser/components/my_button.dart';
 import 'package:anker_organiser/components/my_text_field.dart';
 import 'package:flutter/material.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
+  final Function() onTap;
+
+  const LoginPage({super.key, required this.onTap});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
-  LoginPage({super.key});
-
-  // login method
-  void login() {
-  
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
   }
 
+  // login method
+void login() async {
+  final authService = AuthService();
 
-
+  try {
+    await authService.signInWithEmailPassword(
+      email: _emailController.text,
+      password: _passwordController.text,
+    );
+  } catch (e) {
+    if (mounted) {
+      showDialog(
+        context: context,
+        builder: (context) => AlertDialog(title: Text(e.toString())),
+      );
+    }
+  }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +57,7 @@ class LoginPage extends StatelessWidget {
               color: Theme.of(context).colorScheme.primary,
             ),
 
-            SizedBox(height: 50),
+            const SizedBox(height: 50),
 
             Text(
               "Anker",
@@ -40,10 +66,10 @@ class LoginPage extends StatelessWidget {
                 fontSize: 40,
               ),
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             // textfields
             MyTextField(hintText: "Email", controller: _emailController),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             MyTextField(
               hintText: "Password",
               controller: _passwordController,
@@ -51,8 +77,25 @@ class LoginPage extends StatelessWidget {
             ),
             // login button
             const SizedBox(height: 25),
-            MyButton(text: "Login", onTap: login,),
+            MyButton(text: "Login", onTap: login),
             // register
+            const SizedBox(height: 50),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text("Not yet a member?"),
+                const SizedBox(width: 4),
+                GestureDetector(
+                  onTap: widget.onTap,
+                  child: Text(
+                    "Register now",
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
       ),

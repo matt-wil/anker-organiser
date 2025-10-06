@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "228632741167",
+    "project_id": "anker-chat-1c9e6",
+    "storage_bucket": "anker-chat-1c9e6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:228632741167:android:534fa9a2f2e75fda23cdda",
+        "android_client_info": {
+          "package_name": "com.example.anker_organiser"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-uBvjObaZUGn7kfolZAa1BPJ4M09o1nQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
